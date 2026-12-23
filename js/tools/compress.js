@@ -51,7 +51,7 @@ export default function () {
           const r = await one(it, t, job);
           const row = { before: it.file.size, ...r };
           if (r.blob.size >= it.file.size) Object.assign(row, { name: it.file.name, blob: it.file, before: 0, note: 'This file is already as small as this setting can make it. The original is kept.' });
-          else if (t && r.missed) row.note = `${size(r.blob.size)} is the smallest this file can go here, which is over your ${size(t)} limit.` + (r.canFlatten ? ' Tick “turn PDF pages into pictures” to go further.' : it.kind === 'other' ? ' Packing cannot shrink it further.' : it.kind === 'video' ? ' Trim it in Video settings, or allow a larger size.' : '');
+          else if (t && r.missed) row.note = `${size(r.blob.size)} is the smallest this file can go here, which is over your ${size(t)} limit.` + (r.canFlatten ? ' Tick “turn PDF pages into pictures” to go further.' : it.kind === 'other' ? ' Packing cannot shrink it further.' : it.kind === 'video' ? ' Trim it in Video Converter, or allow a larger size.' : '');
           rows.push(row);
         } catch (e) {
           if (isAbort(e) || cb.signal.aborted) throw e;
@@ -95,5 +95,5 @@ export default function () {
     return { name: b + '.gif', blob, missed: true };
   }
   draw();
-  return { el: h('div', { class: 'tool' }, head('Make smaller', 'Shrink a file for email or an upload form. Your original is never changed.'), panel, out), receive };
+  return { el: h('div', { class: 'tool' }, head('File Compressor', 'Shrink a file for email or an upload form. Your original is never changed.'), panel, out), receive };
 }

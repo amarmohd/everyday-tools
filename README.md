@@ -4,11 +4,11 @@ Basic file tools that run entirely in the browser. No server code, no accounts, 
 
 | Tool | What it does |
 | --- | --- |
-| Convert | Detects pictures, PDFs, video and sound, and offers the formats each can become |
-| Combine to PDF | Several pictures (and PDFs) into one PDF: reorder, turn, page size, border |
-| Edit a picture | Crop to passport, postcard, polaroid, print and screen sizes; enhance; text; print sheets |
-| Make smaller | Any file, by feel or under a size limit |
-| Video settings | Container, video and audio codec, frame rate, size, trim, with a real preview |
+| File Converter | Detects pictures, PDFs, video and sound, and offers the formats each can become |
+| Image to PDF | Several pictures (and PDFs) into one PDF: reorder, turn, page size, border |
+| Image Editor | Crop to passport, postcard, polaroid, print and screen sizes; enhance; text; print sheets |
+| File Compressor | Any file, by feel or under a size limit |
+| Video Converter | Container, video and audio codec, frame rate, size, trim, with a real preview |
 
 ## Run it
 
@@ -20,7 +20,7 @@ To publish, upload the folder as it is to any static host. The engine ships twic
 
 ## How it works
 
-- `js/main.js` routes and runs the pegboard; each tool is one file in `js/tools/`.
+- `js/main.js` routes and runs the home page, side panel and dark mode; each tool is one file in `js/tools/`.
 - `js/media.js` tries the browser's own video encoder first (WebCodecs, through mediabunny), then falls back to ffmpeg in WebAssembly (`js/engine.js`), which is much slower.
 - H.265, VP9 and Opus are offered only where the browser itself can write them: this ffmpeg build hangs or crashes on all three.
 - `js/pdf.js` shrinks the pictures inside PDFs and Office files, and leaves the text alone.

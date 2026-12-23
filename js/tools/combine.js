@@ -70,5 +70,5 @@ export default function () {
     out.replaceChildren(results([{ name: file, blob }], { next: blob.size > 5e6 && h('p', { class: 'tip' }, 'Too big to send? ', h('button', { type: 'button', class: 'link', onclick: () => open('compress', [{ id: Date.now(), kind: 'pdf', type: 'pdf', file: new File([blob], file) }]) }, 'Make it smaller')) }));
   }
   draw();
-  return { el: h('div', { class: 'tool' }, head('Combine to PDF', 'Turn several pictures into one PDF, in the order you want.'), panel, live, out), receive };
+  return { el: h('div', { class: 'tool' }, head('Image to PDF', 'Turn several pictures into one PDF, in the order you want.'), panel, live, out), receive };
 }

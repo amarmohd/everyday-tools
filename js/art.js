@@ -1,14 +1,14 @@
-// The tools on the pegboard, drawn as flat shapes. Light falls from the upper left.
-const S = body => `<svg viewBox="0 0 140 150" aria-hidden="true"><path class="peg" d="M70 4v14"/><circle class="peg-cap" cx="70" cy="9" r="6"/>${body}</svg>`;
+// Tool icons: one soft filled shape, one line drawing, each tool in its own warm colour.
+const S = (hue, body) => `<svg class="ti ${hue}" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
 export const ART = {
-  // Travel adapter: one plug in, another out.
-  convert: S('<g class="cast" transform="translate(6 7)"><rect x="32" y="48" width="76" height="60" rx="12"/><rect x="50" y="14" width="40" height="40" rx="18"/></g><path class="line" d="M58 48V30a12 12 0 0 1 24 0v18"/><g class="steel"><rect x="46" y="106" width="9" height="32" rx="3"/><rect x="85" y="106" width="9" height="32" rx="3"/></g><rect class="blue" x="32" y="46" width="76" height="62" rx="12"/><path class="shade" d="M96 46a12 12 0 0 1 12 12v38a12 12 0 0 1-12 12H44c36-4 52-24 52-62z"/><circle class="white" cx="70" cy="76" r="20"/><g class="ink"><circle cx="62" cy="76" r="4"/><circle cx="78" cy="76" r="4"/></g>'),
-  // Bulldog clip holding sheets.
-  combine: S('<g class="cast" transform="translate(6 7)"><rect x="34" y="60" width="72" height="80"/></g><rect class="paper3" x="40" y="58" width="70" height="80" transform="rotate(5 75 98)"/><rect class="paper2" x="34" y="58" width="70" height="80" transform="rotate(-3 70 98)"/><rect class="white" x="35" y="58" width="70" height="80"/><path class="photo" d="M43 82h54v44H43z"/><path class="hillfill" d="m43 126 18-24 13 14 9-9 14 19z"/><circle class="yolk" cx="84" cy="93" r="5"/><path class="line" d="M56 46C48 26 56 16 70 16s22 10 14 30"/><path class="red" d="M34 46h72l6 24H28z"/><path class="shade" d="M96 46h10l6 24H28l1-4h70z"/>'),
-  // Scissors, hung by a handle.
-  edit: S('<g class="cast" transform="translate(6 7)"><path d="M60 66C40 62 34 30 52 21c13-6 18 6 18 14 0-8 5-20 18-14 18 9 12 41-8 45l15 76c-9-8-18-30-25-52-7 22-16 44-25 52z"/></g><path class="steel" d="M80 66 45 142c-3-8 0-20 4-30l20-50z"/><path class="steel2" d="M60 66l35 76c3-8 0-20-4-30L71 62z"/><circle class="ink" cx="70" cy="84" r="4"/><path class="redline" d="M75 66c4-10 8-14 6-26-2-14-16-20-26-14s-10 22 2 30c6 4 14 6 18 10z" transform="rotate(38 72 62)"/><path class="redline" d="M65 66c-4-10-8-14-6-26 2-14 16-20 26-14s10 22-2 30c-6 4-14 6-18 10z" transform="rotate(-38 68 62)"/>'),
-  // G-clamp squeezing a parcel.
-  compress: S('<g class="cast" transform="translate(6 7)"><path d="M34 22h66v18H52v80h48v18H34z"/></g><path class="blue" d="M42 20h54a6 6 0 0 1 6 6v14H54v76h48v14a6 6 0 0 1-6 6H42a8 8 0 0 1-8-8V28a8 8 0 0 1 8-8z"/><path class="shade" d="M54 40h48v-5H49v86h53v-5H54z"/><path class="steel" d="M85 40h10v30H85z"/><path class="line thin" d="M85 48h10M85 55h10M85 62h10"/><rect class="steel2" x="76" y="68" width="28" height="7" rx="2"/><path class="card" d="M66 75h46v41H66z"/><path class="red" d="M85 75h8v41h-8z"/>'),
-  // Clapperboard.
-  video: S('<g class="cast" transform="translate(6 7)"><path d="M26 44h90v80a6 6 0 0 1-6 6H32a6 6 0 0 1-6-6zM58 44V30a12 12 0 0 1 24 0v14"/></g><path class="line" d="M58 30a12 12 0 0 1 24 0v8"/><rect class="inkfill" x="26" y="60" width="90" height="70" rx="6"/><path class="white" d="M26 44h90v18H26z"/><path class="inkfill" d="M26 44h14l-10 18h-4zM56 44h16L62 62H46zM88 44h16L94 62H78zM116 50v12h-6z"/><path class="chalk" d="M36 78h70M36 96h70M60 78v18M84 78v18"/><path class="red" d="m64 104 18 9-18 9z"/>'),
+  // A square turning into a circle.
+  convert: S('mulberry', '<rect class="f" x="3" y="3" width="11" height="11" rx="2"/><path d="M14 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/><circle cx="15.5" cy="15.5" r="5.5"/>'),
+  // Loose sheets behind one page.
+  combine: S('ochre', '<rect class="f" x="8" y="7" width="12" height="14" rx="2"/><rect x="8" y="7" width="12" height="14" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h9M12 12h4M12 16h4"/>'),
+  // Crop marks.
+  edit: S('olive', '<path class="f" d="M7 7h10v10H7z"/><path d="M7 2v13a2 2 0 0 0 2 2h13M2 7h13a2 2 0 0 1 2 2v13"/>'),
+  // Arrows pressing on a block from above and below.
+  compress: S('cinnamon', '<rect class="f" x="4" y="9.5" width="16" height="5" rx="1.5"/><rect x="4" y="9.5" width="16" height="5" rx="1.5"/><path d="M12 1.5v5M9.5 4.2 12 6.7l2.5-2.5M12 22.5v-5M9.5 19.8l2.5-2.5 2.5 2.5"/>'),
+  // A frame with a play mark.
+  video: S('plum', '<rect class="f" x="3" y="5" width="18" height="14" rx="2.5"/><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9 5 3-5 3z"/>'),
 };

@@ -212,7 +212,7 @@ export default function () {
     view.width = c.width; view.height = c.height;
     const x = view.getContext('2d');
     x.drawImage(c, 0, 0);
-    if (tab === 'text' && !comparing) { const t = st.texts.find(t => t.id === sel); if (t) { const m = lay(x, t, c.width, c.height), p = m.px * 0.3 + 4; x.strokeStyle = '#1f45d8'; x.lineWidth = 2; x.setLineDash([7, 5]); x.strokeRect(t.x * c.width - m.w / 2 - p, t.y * c.height - m.h / 2 - p, m.w + p * 2, m.h + p * 2); } }
+    if (tab === 'text' && !comparing) { const t = st.texts.find(t => t.id === sel); if (t) { const m = lay(x, t, c.width, c.height), p = m.px * 0.3 + 4; x.strokeStyle = '#8a2f3b'; x.lineWidth = 2; x.setLineDash([7, 5]); x.strokeRect(t.x * c.width - m.w / 2 - p, t.y * c.height - m.h / 2 - p, m.w + p * 2, m.h + p * 2); } }
     view.setAttribute('role', 'img');
     view.setAttribute('aria-label', tab === 'text' ? 'Your picture. Arrow keys move the selected text, Delete removes it.' : 'Your picture');
     stage.style.setProperty('--ratio', c.width / c.height);
@@ -319,5 +319,5 @@ export default function () {
     if (row) { done.replaceChildren(results([row], { next: h('img', { class: 'final', src: URL.createObjectURL(row.blob), alt: 'The finished picture' }) })); done.scrollIntoView({ block: 'nearest' }); }
   }
   draw();
-  return { el: h('div', { class: 'tool wide' }, head('Edit a picture', 'Crop to a standard size, retouch and add text. The original is never changed.'), host, done), receive };
+  return { el: h('div', { class: 'tool wide' }, head('Image Editor', 'Crop to a standard size, retouch and add text. The original is never changed.'), host, done), receive };
 }

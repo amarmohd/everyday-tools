@@ -40,8 +40,8 @@ export default function () {
         h('ul', { class: 'files' }, g.map(i => fileRow(i, () => { items = items.filter(x => x !== i); draw(); }))),
         choices({ name: 'to-' + kind, legend: `Turn ${g.length === 1 ? 'this ' + kindCount(1, kind).slice(2) : 'these ' + kindCount(g.length, kind)} into`, options: opts, value: pick[kind], onpick: v => { pick[kind] = v; draw(); } }),
         kind === 'pdf' && pick.pdf !== 'txt' && choices({ name: 'dpi', legend: 'Sharpness', cls: 'row', value: quality.pdf, options: [{ value: 96, label: 'Screen' }, { value: 150, label: 'Standard' }, { value: 300, label: 'Print' }], onpick: v => (quality.pdf = +v) }),
-        kind === 'image' && pick.image === 'pdf' && g.length > 1 && h('p', { class: 'tip' }, 'Want them all in one PDF? ', h('button', { type: 'button', class: 'link', onclick: () => open('combine', g) }, 'Open Combine to PDF')),
-        kind === 'video' && h('p', { class: 'tip' }, 'Need a certain codec, frame rate or a trim? ', h('button', { type: 'button', class: 'link', onclick: () => open('video', [g[0]]) }, 'Open Video settings')));
+        kind === 'image' && pick.image === 'pdf' && g.length > 1 && h('p', { class: 'tip' }, 'Want them all in one PDF? ', h('button', { type: 'button', class: 'link', onclick: () => open('combine', g) }, 'Open Image to PDF')),
+        kind === 'video' && h('p', { class: 'tip' }, 'Need a certain codec, frame rate or a trim? ', h('button', { type: 'button', class: 'link', onclick: () => open('video', [g[0]]) }, 'Open Video Converter')));
     }), h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn big', id: 'convert-go', onclick: go }, items.length === 1 ? `Convert to ${label(items[0])}` : `Convert ${items.length} files`), adder()));
   }
   const label = i => FORMATS[i.kind].find(f => f.value === pick[i.kind]).label;
@@ -90,9 +90,9 @@ export default function () {
     if (to === 'jpg') return [{ name, blob: await stillFrame(it.file, 0, cb.onLoad) }];
     if (it.kind === 'audio' || to === 'mp3' || to === 'wav') return [{ name, blob: await convertAudio(it.file, info, { format: to, abitrate: to === 'opus' ? 96000 : 192000 }, cb) }];
     const c = CONTAINERS[to], gif = to === 'gif';
-    const note = gif && info.duration > 15 ? 'GIF holds the first 15 seconds. Use Video settings to pick another part.' : null;
+    const note = gif && info.duration > 15 ? 'GIF holds the first 15 seconds. Use Video Converter to pick another part.' : null;
     return [{ name, note, blob: await convertMedia(it.file, info, { format: to, vcodec: (await videoCodecs(to))[0], acodec: (await audioCodecs(to))[0], quality: gif ? 1 : 0, abitrate: 160000, ...(gif ? { short: 360, fps: 12, length: 15 } : {}) }, cb) }];
   }
   draw();
-  return { el: h('div', { class: 'tool' }, head('Convert', 'Drop files in and choose what they should become. Only formats that work for your file are shown.'), list, out), receive };
+  return { el: h('div', { class: 'tool' }, head('File Converter', 'Drop files in and choose what they should become. Only formats that work for your file are shown.'), list, out), receive };
 }

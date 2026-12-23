@@ -1,4 +1,4 @@
-// Video settings: container, codecs, size, frame rate, trim, with a real preview.
+// Video Converter: container, codecs, size, frame rate, trim, with a real preview.
 import { h, base, clock, size, wait, toast, explain } from '../util.js';
 import { dropper, choices, select, slider, working, results, head, problem } from '../ui.js';
 import { probe, convertMedia, stillFrame, videoCodecs, audioCodecs, CONTAINERS } from '../media.js';
@@ -25,7 +25,7 @@ export default function () {
     try {
       const i = await probe(v.file, p => { if (mine === token) panel.firstChild.textContent = `Fetching the video engine, ${Math.round(p * 100)}%`; });
       if (mine !== token) return;
-      if (!i.vcodec) throw Object.assign(new Error('This file has sound but no picture. Use Convert for sound files.'), { friendly: true });
+      if (!i.vcodec) throw Object.assign(new Error('This file has sound but no picture. Use File Converter for sound files.'), { friendly: true });
       info = i;
       for (const f in CONTAINERS) codecs[f] ||= await videoCodecs(f), sounds[f] ||= await audioCodecs(f);
     } catch (e) { if (mine === token) { it = null; draw(); panel.prepend(problem(explain(e))); } return; }
@@ -100,5 +100,5 @@ export default function () {
     if (blob) { out.replaceChildren(results([{ name: `${base(file.name)}${s.format === it.type ? '-new' : ''}.${s.format}`, blob, note: `The original is ${size(file.size)}.` }])); out.scrollIntoView({ block: 'nearest' }); }
   }
   draw();
-  return { el: h('div', { class: 'tool wide' }, head('Video settings', 'Choose the format, codecs and frame rate yourself. Check a short preview before converting the whole thing.'), panel, out), receive };
+  return { el: h('div', { class: 'tool wide' }, head('Video Converter', 'Choose the format, codecs and frame rate yourself. Check a short preview before converting the whole thing.'), panel, out), receive };
 }

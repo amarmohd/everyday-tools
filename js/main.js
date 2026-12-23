@@ -1,19 +1,68 @@
-// Routing, the pegboard home page, and handing files from one tool to another.
+// Routing, the home page, the side panel, light and dark, and handing files from one tool to another.
 import { h, inspect, kindCount, KIND_NAME, size } from './util.js';
-import { dropper, iconBtn, problem } from './ui.js';
+import { dropper, icon, iconBtn, problem } from './ui.js';
 import { ART } from './art.js';
 
 const ALL = ['image', 'pdf', 'video', 'audio', 'office', 'other'];
 export const TOOLS = [
-  { id: 'convert', name: 'Convert', does: 'Change a file to another format', takes: ['image', 'pdf', 'video', 'audio'] },
-  { id: 'combine', name: 'Combine to PDF', does: 'Put pictures and PDFs in one file', takes: ['image', 'pdf'] },
-  { id: 'edit', name: 'Edit a picture', does: 'Crop to size, retouch, add text', takes: ['image'] },
-  { id: 'compress', name: 'Make smaller', does: 'Shrink any file, or hit a size limit', takes: ALL },
-  { id: 'video', name: 'Video settings', does: 'Format, sound, frame rate, trim', takes: ['video'] },
+  { id: 'convert', name: 'File Converter', does: 'Change a file to another format', takes: ['image', 'pdf', 'video', 'audio'] },
+  { id: 'combine', name: 'Image to PDF', does: 'Put pictures and PDFs in one file', takes: ['image', 'pdf'] },
+  { id: 'edit', name: 'Image Editor', does: 'Crop to size, retouch, add text', takes: ['image'] },
+  { id: 'compress', name: 'File Compressor', does: 'Shrink any file, or hit a size limit', takes: ALL },
+  { id: 'video', name: 'Video Converter', does: 'Format, sound, frame rate, trim', takes: ['video'] },
 ];
 const views = {};
 const main = document.getElementById('main'), nav = document.getElementById('nav');
-nav.append(...TOOLS.map(t => h('a', { href: '#' + t.id }, t.name)));
+const entry = (id, art, name) => h('a', { href: '#' + id, title: name }, art, h('span', { class: 'label' }, name));
+const drawing = id => { const s = h('span', { class: 'ico' }); s.innerHTML = ART[id]; return s; };
+nav.append(entry('home', h('span', { class: 'ico' }, icon('plus')), 'Start with a file'), ...TOOLS.map(t => entry(t.id, drawing(t.id), t.name)));
+
+// ---------- Remembered in this browser only
+const recall = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const remember = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private window: it lasts until reload */ } };
+
+// ---------- Light and dark. Follows the system until someone chooses.
+const root = document.documentElement, dimmer = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => (root.dataset.mode || root.dataset.theme || (dimmer.matches ? 'dark' : 'light')) === 'dark';
+const modeButtons = [];
+function modeButton() {
+  const b = h('button', { type: 'button', class: 'mode', onclick() { root.dataset.mode = isDark() ? 'light' : 'dark'; remember('mode', root.dataset.mode); paintMode(); } });
+  modeButtons.push(b);
+  return b;
+}
+function paintMode() {
+  const to = isDark() ? 'Light mode' : 'Dark mode';
+  for (const b of modeButtons) { b.replaceChildren(h('span', { class: 'ico' }, icon(isDark() ? 'sun' : 'moon')), h('span', { class: 'label' }, to)); b.title = to; }
+}
+dimmer.addEventListener('change', paintMode);
+new MutationObserver(paintMode).observe(root, { attributeFilter: ['data-theme'] });
+
+// ---------- Side panel: full, or icons only; a drawer on small screens
+const side = document.getElementById('side'), body = document.body, small = matchMedia('(max-width: 719px)');
+const fold = iconBtn('panel', 'Collapse side panel', () => { if (small.matches) return drawer(false); setRail(!('rail' in body.dataset)); remember('rail', 'rail' in body.dataset ? '1' : '0'); });
+const menu = iconBtn('menu', 'Open side panel', () => drawer(true), { 'aria-expanded': 'false', 'aria-controls': 'side' });
+function setRail(on) {
+  body.toggleAttribute('data-rail', on);
+  const t = small.matches ? 'Close side panel' : on ? 'Expand side panel' : 'Collapse side panel';
+  fold.title = t; fold.setAttribute('aria-label', t);
+  if (!small.matches) fold.setAttribute('aria-expanded', String(!on));
+}
+function drawer(on, focus = true) {
+  body.classList.toggle('drawer', on);
+  side.inert = small.matches && !on;
+  document.querySelector('.page').inert = on;
+  menu.setAttribute('aria-expanded', String(on));
+  if (focus) (on ? fold : menu).focus();
+}
+function fitPanel() { const r = recall('rail'); drawer(false, false); setRail(!small.matches && (r ? r === '1' : innerWidth < 1000)); }
+small.addEventListener('change', fitPanel);
+document.querySelector('.side-top').append(fold);
+document.getElementById('bar').prepend(menu);
+document.getElementById('side-foot').append(modeButton());
+document.getElementById('scrim').addEventListener('click', () => drawer(false));
+addEventListener('keydown', e => { if (e.key === 'Escape' && body.classList.contains('drawer')) drawer(false); });
+nav.addEventListener('click', e => { if (e.target.closest('a') && body.classList.contains('drawer')) drawer(false, false); });
+fitPanel();
 
 let pending = null;
 /** Opens a tool with files already in it. */
@@ -24,27 +73,26 @@ export function open(id, items) {
 
 function home() {
   let items = [];
-  const board = h('ul', { class: 'board' }), tray = h('div', { class: 'tray' });
+  const list = h('ul', { class: 'picks' }), tray = h('div', { class: 'tray' });
   const fits = t => items.length && items.every(i => t.takes.includes(i.kind)) && (t.id !== 'edit' && t.id !== 'video' || items.length === 1);
   function draw() {
-    board.replaceChildren(...TOOLS.map(t => {
-      const on = !items.length || fits(t);
-      const a = h('a', { href: '#' + t.id, class: on ? 'hook' : 'hook off', ...(on ? {} : { 'aria-disabled': 'true', tabIndex: -1 }), onclick(e) { if (!on) return e.preventDefault(); if (items.length) { e.preventDefault(); const go = items; items = []; draw(); open(t.id, go); } } },
-        h('span', { class: 'art', innerHTML: ART[t.id] }), h('strong', {}, t.name), h('span', {}, on ? t.does : why(t)));
-      return h('li', {}, a);
+    list.replaceChildren(...TOOLS.map(t => {
+      const on = !items.length || fits(t), inner = [drawing(t.id), h('strong', {}, t.name), h('span', { class: 'does' }, on ? t.does : why(t))];
+      return h('li', {}, on ? h('a', { href: '#' + t.id, class: 'pick', onclick(e) { if (items.length) { e.preventDefault(); const go = items; items = []; draw(); open(t.id, go); } } }, inner) : h('div', { class: 'pick off' }, inner));
     }));
-    if (!items.length) return tray.replaceChildren(dropper({ title: 'Drop a file here', hint: 'Picture, PDF, video, sound or document. You will see which tools fit it.', multiple: true, onfiles: got }));
+    if (!items.length) return tray.replaceChildren(dropper({ title: 'Drop a file here', hint: 'Picture, PDF, video, sound or document', multiple: true, onfiles: got }));
     const kinds = [...new Set(items.map(i => i.kind))];
-    tray.replaceChildren(h('div', { class: 'held', role: 'status' },
+    tray.replaceChildren(h('div', { class: 'held', role: 'status' }, h('div', {},
       h('p', { class: 'drop-title' }, items.length === 1 ? items[0].file.name : kinds.map(k => kindCount(items.filter(i => i.kind === k).length, k)).join(' and ')),
-      h('p', { class: 'hint' }, `${items.length === 1 ? (items[0].kind === 'pdf' ? 'PDF' : items[0].type.toUpperCase() + ' ' + KIND_NAME[items[0].kind][0]) + ', ' : ''}${size(items.reduce((s, i) => s + i.file.size, 0))}`),
-      h('p', {}, 'Pick a tool from the board.'),
-      h('button', { type: 'button', class: 'btn quiet', onclick() { items = []; draw(); } }, 'Choose something else')));
+      h('p', { class: 'hint' }, `${items.length === 1 ? (items[0].kind === 'pdf' ? 'PDF' : items[0].type.toUpperCase() + ' ' + KIND_NAME[items[0].kind][0]) + ', ' : ''}${size(items.reduce((s, i) => s + i.file.size, 0))}. Choose what to do with ${items.length === 1 ? 'it' : 'them'}.`)),
+      iconBtn('x', 'Remove', () => { items = []; draw(); })));
   }
   const why = t => (items.length > 1 && items.every(i => t.takes.includes(i.kind)) ? 'Takes one file at a time' : t.id === 'edit' ? 'For pictures' : t.id === 'video' ? 'For videos' : t.id === 'combine' ? 'For pictures and PDFs' : 'Not for this kind of file');
   const got = found => { items = found; draw(); };
   draw();
-  return { el: h('div', { class: 'home' }, h('div', { class: 'intro' }, h('h1', {}, 'Everyday tools'), h('p', {}, 'Fix a file in a minute, without sending it anywhere.'), tray), board), receive: got };
+  const mode = modeButton();
+  paintMode();
+  return { el: h('div', { class: 'home' }, h('div', { class: 'home-top' }, mode), h('div', { class: 'start' }, h('h1', {}, 'Everyday tools'), h('p', { class: 'lead' }, 'Drop in a file to see what you can do with it, or pick a tool.'), tray, list, h('p', { class: 'private' }, 'Your files stay on this computer. Nothing is uploaded.'))), receive: got };
 }
 
 async function show() {
@@ -61,7 +109,7 @@ async function show() {
   main.replaceChildren(views[id].el);
   document.body.dataset.view = id;
   document.title = id === 'home' ? 'Everyday tools' : `${TOOLS.find(t => t.id === id).name} | Everyday tools`;
-  for (const a of nav.children) a.toggleAttribute('aria-current', a.hash === '#' + id), a.hash === '#' + id && a.setAttribute('aria-current', 'page');
+  for (const a of nav.children) a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   if (files) views[id].receive(files);
   scrollTo(0, 0);
 }
@@ -83,4 +131,5 @@ addEventListener('drop', async e => {
   if (e.dataTransfer.files.length) current()?.receive(await inspect(e.dataTransfer.files));
 });
 addEventListener('paste', async e => { if (e.clipboardData?.files.length) current()?.receive(await inspect(e.clipboardData.files)); });
+paintMode();
 show();
