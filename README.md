@@ -1,37 +1,40 @@
 # EZTools
 
-**[Open EZTools](https://extolls.eztoolkit.workers.dev)** and use it in your browser. Nothing to install.
+**[Open EZTools](https://extolls.eztoolkit.workers.dev)**
 
-Basic file tools that run entirely in the browser. No accounts, and files are never uploaded.
+Free tools for fixing a file in a few clicks. It works in your web browser, with nothing to install and no account to make.
 
-| Tool | What it does |
+**Your files stay on your computer.** Everything happens inside the page, and your files are never uploaded.
+
+## How to use it
+
+1. [Open EZTools](https://extolls.eztoolkit.workers.dev) and drop in a file, or choose one from your computer.
+2. Pick a tool. The ones that don't fit your file fade out.
+3. Choose what you want, then save the result. Your original file is never changed.
+
+## What you can do
+
+| Tool | Use it to |
 | --- | --- |
-| File Converter | Detects pictures, PDFs, video and sound, and offers the formats each can become |
-| Image to PDF | Several pictures (and PDFs) into one PDF: reorder, turn, page size, border |
-| Image Editor | Crop to passport, postcard, polaroid, print and screen sizes; enhance; text; print sheets |
-| File Compressor | Any file, by feel or under a size limit |
-| Video Converter | Container, video and audio codec, frame rate, size, trim, with a real preview |
+| **File Converter** | Change pictures, PDFs, videos and sound to another format, such as an iPhone HEIC photo to JPG, or a video to MP3 |
+| **Image to PDF** | Put several pictures and PDFs into one PDF, in the order you want |
+| **Image Editor** | Crop to passport, postcard, polaroid and social media sizes, improve the light and colour, and add text |
+| **File Compressor** | Make a file smaller for email, or fit it under a size limit |
+| **Video Converter** | Choose a video's format, sound, frame rate and size, trim it, and check a short preview first |
 
-## Run it
+There is a dark mode too. Use the switch at the top of the home page, or at the bottom of the side panel.
 
-The tools are a static site with no build step, but browsers block modules on `file://`, so serve the folder:
+## Good to know
 
-    npx serve .        # or: python3 -m http.server
+- **Use an up-to-date browser.** Browsers from before 2023 may not work.
+- **Long videos can take a while**, because your own computer does the work. Keep the tab open until it finishes.
+- **Very large files** (over about 1 GB) may not work, depending on your computer's memory.
+- **Some files are already as small as they get**, so compressing them saves little.
 
-## How it works
+## Missing a tool?
 
-- `js/main.js` routes and runs the home page, side panel and dark mode; each tool is one file in `js/tools/`.
-- `js/media.js` tries the browser's own video encoder first (WebCodecs, through mediabunny), then falls back to ffmpeg in WebAssembly (`js/engine.js`), which is much slower.
-- H.265, VP9 and Opus are offered only where the browser itself can write them: this ffmpeg build hangs or crashes on all three.
-- `js/pdf.js` shrinks the pictures inside PDFs and Office files, and leaves the text alone.
-- Every library and font is in `vendor/` and `fonts/`. On its own address the page also sets a security policy that blocks connections to any other site.
-
-## Limits
-
-- Files are held in memory while they are processed. Expect trouble with results above roughly 1–2 GB.
-- WebAssembly ffmpeg uses one core. A long video the browser cannot decode itself can take longer than it plays.
-- Needs a browser from 2023 or later.
+[Suggest one](https://extolls.eztoolkit.workers.dev/#suggest). It takes a minute and you don't need an account.
 
 ## Licences
 
-`vendor/ffmpeg-core` 0.12.6 is **GPL-2.0-or-later** (it includes x264). The site's `licences.html` tells visitors where its source is; keep that page: https://github.com/ffmpegwasm/ffmpeg.wasm. Others: mediabunny 1.66.5 (MPL-2.0), pdf.js 4.10.38 (Apache-2.0), pdf-lib 1.17.1 (MIT), fflate 0.8.2 (MIT), heic2any 0.0.4 (MIT, includes libheif, LGPL). Fonts: Instrument Sans, Gabarito, Atkinson Hyperlegible Next (OFL).
+EZTools is built on free and open-source software. [See the full list](https://extolls.eztoolkit.workers.dev/licences).
