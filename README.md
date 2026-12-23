@@ -18,16 +18,6 @@ The tools are a static site with no build step, but browsers block modules on `f
 
     npx serve .        # or: python3 -m http.server
 
-## Put it online
-
-Set up for Cloudflare's free plan (`wrangler.jsonc`): import this repository under Workers & Pages, and every push to `main` updates the site. Any other static host works too: serve the folder as it is.
-
-The video engine is stored packed (`vendor/ffmpeg-core.wasm.gz`, 10 MB) because Cloudflare refuses files over 25 MiB. If a host refuses `.gz` files, unpack it next to the original (`gunzip -k`); the site falls back to `ffmpeg-core.wasm`.
-
-## Suggestions
-
-The "Suggest a tool" form posts to `worker/index.js`, the only server code here. It keeps the words people type and the time, nothing else, in a Cloudflare KV store that is created on the first deploy. To read them: Cloudflare dashboard, Storage & Databases, KV, the store ending in `suggestions`, KV Pairs. On any other host the form offers a GitHub issue instead.
-
 ## How it works
 
 - `js/main.js` routes and runs the home page, side panel and dark mode; each tool is one file in `js/tools/`.
