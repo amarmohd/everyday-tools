@@ -92,7 +92,7 @@ function home() {
   draw();
   const mode = modeButton();
   paintMode();
-  return { el: h('div', { class: 'home' }, h('div', { class: 'home-top' }, mode), h('div', { class: 'start' }, h('h1', {}, 'Everyday tools'), h('p', { class: 'lead' }, 'Drop in a file to see what you can do with it, or pick a tool.'), tray, list, h('p', { class: 'private' }, 'Your files stay on this computer. Nothing is uploaded.'))), receive: got };
+  return { el: h('div', { class: 'home' }, h('div', { class: 'home-top' }, mode), h('div', { class: 'start' }, h('h1', {}, 'Everyday tools'), h('p', { class: 'lead' }, 'Drop in a file to see what you can do with it, or pick a tool.'), tray, list, h('p', { class: 'private' }, 'Your files stay on this computer. Nothing is uploaded. ', h('a', { href: 'licences.html' }, 'Licences')))), receive: got };
 }
 
 async function show() {

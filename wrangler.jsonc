@@ -1,0 +1,6 @@
+{
+  // Tells Cloudflare to serve this folder as a static site. There is no build and no server code.
+  "name": "everyday-tools",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." }
+}
