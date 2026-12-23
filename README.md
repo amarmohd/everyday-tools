@@ -12,6 +12,8 @@ Free tools for fixing a file in a few clicks. It works in your web browser, with
 2. Pick a tool. The ones that don't fit your file fade out.
 3. Choose what you want, then save the result. Your original file is never changed.
 
+Prefer to watch? [See how each tool works](https://extolls.eztoolkit.workers.dev/#how) in a two-minute video.
+
 ## What you can do
 
 | Tool | Use it to |

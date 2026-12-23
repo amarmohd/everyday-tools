@@ -1,0 +1,65 @@
+{
+ "length": 109.7,
+ "chapters": [
+  {
+   "id": "start",
+   "at": 0,
+   "lines": [
+    "Welcome to EZTools: five simple tools for fixing files, right in your browser.",
+    "Everything happens on your own computer. Your files are never uploaded.",
+    "Drop in a file, and the tools that don't fit it fade out. Or just pick the tool you want."
+   ]
+  },
+  {
+   "id": "convert",
+   "at": 16.73,
+   "lines": [
+    "First, the File Converter. Here's a photo from an iPhone, in HEIC format.",
+    "Choose what it should become. JPG opens almost anywhere.",
+    "Then save it. PDFs, videos and sound files work the same way."
+   ]
+  },
+  {
+   "id": "combine",
+   "at": 33.0,
+   "lines": [
+    "Image to PDF puts several pictures into one document.",
+    "Use the arrows to change the order, and turn any picture that's sideways.",
+    "Pick a page size, then combine them into one PDF."
+   ]
+  },
+  {
+   "id": "edit",
+   "at": 47.87,
+   "lines": [
+    "The Image Editor crops to the size you need, such as a passport photo, a postcard or a polaroid.",
+    "Under Enhance, one click improves the light and colour. You can also adjust each part yourself.",
+    "Under Text, add a caption. Then finish the picture, and save it."
+   ]
+  },
+  {
+   "id": "compress",
+   "at": 67.27,
+   "lines": [
+    "The File Compressor makes files smaller. Pick how small, or set a limit, for a form that only takes files under one megabyte.",
+    "When it's done, you can see exactly how much space you saved."
+   ]
+  },
+  {
+   "id": "video",
+   "at": 80.3,
+   "lines": [
+    "Last, the Video Converter. Choose the format, the quality, the picture size, the frame rate and the sound.",
+    "Trim the start and the end, and preview a few seconds before you convert the whole video.",
+    "When it looks right, convert it, and save."
+   ]
+  },
+  {
+   "id": "end",
+   "at": 103.47,
+   "lines": [
+    "Missing a tool? Send us a suggestion from the side panel. Thanks for watching."
+   ]
+  }
+ ]
+}
