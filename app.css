@@ -40,7 +40,7 @@ nav{display:grid;gap:2px}
 nav a,.mode{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 10px;border-radius:8px;color:inherit;text-decoration:none;white-space:nowrap}
 nav a:hover,.mode:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 nav a[aria-current]{background:color-mix(in srgb,var(--ink) 10%,transparent);font-weight:620}
-nav a:first-child{margin-bottom:10px}
+nav a:first-child{margin-bottom:10px}nav a:last-child{margin-top:10px}
 .mode{border:0;background:none;cursor:pointer;width:100%;text-align:left}
 .side-foot{margin-top:auto;display:grid;gap:8px}
 .side-foot p{padding:0 10px;font-size:14px;line-height:1.4;color:var(--muted)}
@@ -68,7 +68,7 @@ a.pick:hover{background:var(--panel)}
 .off{color:var(--muted)}.off strong{font-weight:400}.off .ico{filter:grayscale(1);opacity:.45}
 .private{margin-top:22px;padding:0 14px;font-size:15px;color:var(--muted)}
 
-.private a{color:inherit}
+.private a{color:inherit;margin-right:10px}
 .legal{padding-inline:20px;display:grid;gap:12px}.legal h2{margin-top:14px}.legal a{color:var(--act)}.legal li{padding:4px 0}
 
 /* Drop area */
@@ -105,6 +105,9 @@ a.pick:hover{background:var(--panel)}
 label,legend{font-weight:600}
 input[type=text],input[type=number],select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1.5px solid var(--edge);border-radius:8px;background:var(--field)}
 textarea{resize:vertical}
+[aria-invalid=true]{border-color:var(--red)!important}.missing{color:var(--red);font-weight:600}.missing:empty{display:none}
+.trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.send{display:grid;gap:10px;justify-items:start}.other{margin-top:10px}.other a{color:var(--act)}
 input[type=color]{width:100%;height:46px;padding:4px;border:1.5px solid var(--edge);border-radius:8px;background:var(--field)}
 input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--act)}
 input[type=checkbox],input[type=radio]{accent-color:var(--act)}

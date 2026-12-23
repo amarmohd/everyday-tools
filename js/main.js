@@ -11,11 +11,12 @@ export const TOOLS = [
   { id: 'compress', name: 'File Compressor', does: 'Shrink any file, or hit a size limit', takes: ALL },
   { id: 'video', name: 'Video Converter', does: 'Format, sound, frame rate, trim', takes: ['video'] },
 ];
+const PAGES = [...TOOLS, { id: 'suggest', name: 'Suggest a tool' }];
 const views = {};
 const main = document.getElementById('main'), nav = document.getElementById('nav');
 const entry = (id, art, name) => h('a', { href: '#' + id, title: name }, art, h('span', { class: 'label' }, name));
 const drawing = id => { const s = h('span', { class: 'ico' }); s.innerHTML = ART[id]; return s; };
-nav.append(entry('home', h('span', { class: 'ico' }, icon('plus')), 'Start with a file'), ...TOOLS.map(t => entry(t.id, drawing(t.id), t.name)));
+nav.append(entry('home', h('span', { class: 'ico' }, icon('plus')), 'Start with a file'), ...TOOLS.map(t => entry(t.id, drawing(t.id), t.name)), entry('suggest', h('span', { class: 'ico' }, icon('idea')), 'Suggest a tool'));
 
 // ---------- Remembered in this browser only
 const recall = k => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -92,23 +93,23 @@ function home() {
   draw();
   const mode = modeButton();
   paintMode();
-  return { el: h('div', { class: 'home' }, h('div', { class: 'home-top' }, mode), h('div', { class: 'start' }, h('h1', {}, 'EZTools'), h('p', { class: 'lead' }, 'Drop in a file to see what you can do with it, or pick a tool.'), tray, list, h('p', { class: 'private' }, 'Your files stay on this computer. Nothing is uploaded. ', h('a', { href: 'licences.html' }, 'Licences')))), receive: got };
+  return { el: h('div', { class: 'home' }, h('div', { class: 'home-top' }, mode), h('div', { class: 'start' }, h('h1', {}, 'EZTools'), h('p', { class: 'lead' }, 'Drop in a file to see what you can do with it, or pick a tool.'), tray, list, h('p', { class: 'private' }, 'Your files stay on this computer. Nothing is uploaded. ', h('a', { href: '#suggest' }, 'Suggest a tool'), ' ', h('a', { href: 'licences.html' }, 'Licences')))), receive: got };
 }
 
 async function show() {
-  const id = TOOLS.some(t => t.id === location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  const id = PAGES.some(t => t.id === location.hash.slice(1)) ? location.hash.slice(1) : 'home';
   const files = pending;
   pending = null;
   if (!views[id]) {
     try { views[id] = id === 'home' ? home() : (await import(`./tools/${id}.js`)).default(); } catch (e) {
       console.error(e);
-      return main.replaceChildren(problem('This tool did not load. Check your connection, then reload the page.'));
+      return main.replaceChildren(problem('This page did not load. Check your connection, then reload the page.'));
     }
   }
   main.querySelectorAll('video').forEach(v => v.pause());
   main.replaceChildren(views[id].el);
   document.body.dataset.view = id;
-  document.title = id === 'home' ? 'EZTools' : `${TOOLS.find(t => t.id === id).name} | EZTools`;
+  document.title = id === 'home' ? 'EZTools' : `${PAGES.find(t => t.id === id).name} | EZTools`;
   for (const a of nav.children) a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   if (files) views[id].receive(files);
   scrollTo(0, 0);

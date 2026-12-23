@@ -1,6 +1,6 @@
 # EZTools
 
-Basic file tools that run entirely in the browser. No server code, no accounts, no uploads.
+Basic file tools that run entirely in the browser. No accounts, and files are never uploaded.
 
 | Tool | What it does |
 | --- | --- |
@@ -12,7 +12,7 @@ Basic file tools that run entirely in the browser. No server code, no accounts, 
 
 ## Run it
 
-It is a static site with no build step, but browsers block modules on `file://`, so serve the folder:
+The tools are a static site with no build step, but browsers block modules on `file://`, so serve the folder:
 
     npx serve .        # or: python3 -m http.server
 
@@ -21,6 +21,10 @@ It is a static site with no build step, but browsers block modules on `file://`,
 Set up for Cloudflare's free plan (`wrangler.jsonc`): import this repository under Workers & Pages, and every push to `main` updates the site. Any other static host works too: serve the folder as it is.
 
 The video engine is stored packed (`vendor/ffmpeg-core.wasm.gz`, 10 MB) because Cloudflare refuses files over 25 MiB. If a host refuses `.gz` files, unpack it next to the original (`gunzip -k`); the site falls back to `ffmpeg-core.wasm`.
+
+## Suggestions
+
+The "Suggest a tool" form posts to `worker/index.js`, the only server code here. It keeps the words people type and the time, nothing else, in a Cloudflare KV store that is created on the first deploy. To read them: Cloudflare dashboard, Storage & Databases, KV, the store ending in `suggestions`, KV Pairs. On any other host the form offers a GitHub issue instead.
 
 ## How it works
 

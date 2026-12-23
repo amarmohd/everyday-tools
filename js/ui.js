@@ -3,6 +3,7 @@ import { h, size, save, explain, isAbort, inspect, toast, plural, zipFiles, ext 
 
 export const ICON = {
   panel: 'M9 4v16M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', menu: 'M4 7h16M4 12h16M4 17h16',
+  idea: 'M9 18h6M10 21h4M8.5 15a6.5 6.5 0 1 1 7 0c-.4.3-.5.7-.5 1.2V18H9v-1.8c0-.5-.1-.9-.5-1.2z',
   lock: 'M7 11V8a5 5 0 0 1 10 0v3M6 11h12a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1zM12 14.5v2',
   sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5', moon: 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z',
   up: 'M12 19V5m-6 6 6-6 6 6', down: 'M12 5v14m-6-6 6 6 6-6', turn: 'M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7', x: 'M6 6l12 12M18 6 6 18', plus: 'M12 5v14M5 12h14',
