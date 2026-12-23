@@ -42,4 +42,4 @@ The "Suggest a tool" form posts to `worker/index.js`, the only server code here.
 
 ## Licences
 
-`vendor/ffmpeg-core` 0.12.6 is **GPL-2.0-or-later** (it includes x264). The site's `licences.html` tells visitors where its source is; keep that page: https://github.com/ffmpegwasm/ffmpeg.wasm. Others: mediabunny 1.66.5 (MPL-2.0), pdf.js 4.10.38 (Apache-2.0), pdf-lib 1.17.1 (MIT), fflate 0.8.2 (MIT), heic2any 0.0.4 (MIT, includes libheif, LGPL). Fonts: Gabarito, Atkinson Hyperlegible Next (OFL).
+`vendor/ffmpeg-core` 0.12.6 is **GPL-2.0-or-later** (it includes x264). The site's `licences.html` tells visitors where its source is; keep that page: https://github.com/ffmpegwasm/ffmpeg.wasm. Others: mediabunny 1.66.5 (MPL-2.0), pdf.js 4.10.38 (Apache-2.0), pdf-lib 1.17.1 (MIT), fflate 0.8.2 (MIT), heic2any 0.0.4 (MIT, includes libheif, LGPL). Fonts: Instrument Sans, Gabarito, Atkinson Hyperlegible Next (OFL).

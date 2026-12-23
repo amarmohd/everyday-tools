@@ -1,7 +1,7 @@
 // Routing, the home page, the side panel, light and dark, and handing files from one tool to another.
 import { h, inspect, kindCount, KIND_NAME, size } from './util.js';
 import { dropper, icon, iconBtn, problem } from './ui.js';
-import { ART } from './art.js';
+import { ART, SCENE } from './art.js';
 
 const ALL = ['image', 'pdf', 'video', 'audio', 'office', 'other'];
 export const TOOLS = [
@@ -13,6 +13,8 @@ export const TOOLS = [
 ];
 const PAGES = [...TOOLS, { id: 'suggest', name: 'Suggest a tool' }];
 const views = {};
+const mark = () => h('span', { class: 'mark', 'aria-hidden': 'true' }, 'EZ');
+document.querySelectorAll('.brand').forEach(b => b.prepend(mark()));
 const main = document.getElementById('main'), nav = document.getElementById('nav');
 const entry = (id, art, name) => h('a', { href: '#' + id, title: name }, art, h('span', { class: 'label' }, name));
 const drawing = id => { const s = h('span', { class: 'ico' }); s.innerHTML = ART[id]; return s; };
@@ -78,7 +80,8 @@ function home() {
   const fits = t => items.length && items.every(i => t.takes.includes(i.kind)) && (t.id !== 'edit' && t.id !== 'video' || items.length === 1);
   function draw() {
     list.replaceChildren(...TOOLS.map(t => {
-      const on = !items.length || fits(t), inner = [drawing(t.id), h('strong', {}, t.name), h('span', { class: 'does' }, on ? t.does : why(t))];
+      const on = !items.length || fits(t), scene = h('div', { class: 'scene' }), inner = [scene, drawing(t.id), h('strong', {}, t.name), h('span', { class: 'does' }, on ? t.does : why(t))];
+      scene.innerHTML = SCENE[t.id];
       return h('li', {}, on ? h('a', { href: '#' + t.id, class: 'pick', onclick(e) { if (items.length) { e.preventDefault(); const go = items; items = []; draw(); open(t.id, go); } } }, inner) : h('div', { class: 'pick off' }, inner));
     }));
     if (!items.length) return tray.replaceChildren(dropper({ title: 'Drop a file here', hint: 'Picture, PDF, video, sound or document', multiple: true, onfiles: got }));
@@ -93,7 +96,11 @@ function home() {
   draw();
   const mode = modeButton();
   paintMode();
-  return { el: h('div', { class: 'home' }, h('div', { class: 'home-top' }, mode), h('div', { class: 'start' }, h('h1', {}, 'EZTools'), h('p', { class: 'lead' }, 'Drop in a file to see what you can do with it, or pick a tool.'), tray, list, h('p', { class: 'private' }, 'Your files stay on this computer. Nothing is uploaded. ', h('a', { href: '#suggest' }, 'Suggest a tool'), ' ', h('a', { href: 'licences.html' }, 'Licences')))), receive: got };
+  return { el: h('div', { class: 'home' },
+    h('div', { class: 'home-top' }, h('span', { class: 'brand' }, mark(), 'EZTools'), h('div', {}, h('a', { href: '#suggest', class: 'top-link' }, 'Suggest a tool'), mode)),
+    h('div', { class: 'start' }, h('h1', {}, 'Any file, fixed', h('br'), 'in a few clicks'),
+      h('p', { class: 'lead' }, 'Convert, combine, edit or shrink it right here.', h('br'), 'Your files never leave this computer.'), tray, list,
+      h('p', { class: 'private' }, h('span', {}, 'Nothing is uploaded, and there is no account to make.'), h('a', { href: '#suggest', class: 'low' }, 'Suggest a tool'), h('a', { href: 'licences.html' }, 'Licences')))), receive: got };
 }
 
 async function show() {
