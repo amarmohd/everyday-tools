@@ -84,7 +84,7 @@ export async function working(host, label, job) {
 export const problem = text => h('p', { class: 'problem', role: 'alert' }, text);
 
 /** Finished files. rows: [{name, blob, note, before, error}] */
-export function results(rows, { zipName = 'everyday-tools.zip', next } = {}) {
+export function results(rows, { zipName = 'eztools.zip', next } = {}) {
   const good = rows.filter(r => r.blob);
   const row = r => h('li', { class: r.blob ? 'done' : 'done failed' },
     h('div', {}, h('strong', { class: 'name' }, r.name), r.blob ? h('span', { class: 'hint' }, r.before ? `${size(r.before)} before, ${size(r.blob.size)} now` : size(r.blob.size)) : null,

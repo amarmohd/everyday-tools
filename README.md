@@ -1,4 +1,4 @@
-# Everyday tools
+# EZTools
 
 Basic file tools that run entirely in the browser. No server code, no accounts, no uploads.
 
