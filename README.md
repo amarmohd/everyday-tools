@@ -1,5 +1,7 @@
 # EZTools
 
+**[Open EZTools](https://extolls.amar333me.workers.dev)** and use it in your browser. Nothing to install.
+
 Basic file tools that run entirely in the browser. No accounts, and files are never uploaded.
 
 | Tool | What it does |
