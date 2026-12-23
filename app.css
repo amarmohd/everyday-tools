@@ -104,8 +104,8 @@ a.pick:hover{box-shadow:var(--float)}
 
 /* Drop area */
 .drop{border:1.5px dashed var(--edge);border-radius:16px;text-align:center;background:var(--panel)}
-.drop>label{display:grid;align-content:center;justify-items:center;gap:6px;min-height:100%;padding:44px 20px;cursor:pointer;font-weight:400}
-.home .drop{background:none;border-color:var(--soft)}.home .drop>label{padding:24px 20px}
+.drop>label{display:grid;align-content:center;justify-items:center;gap:6px;padding:44px 20px;cursor:pointer;font-weight:400}
+.home .drop{background:none;border-color:var(--soft)}.home .drop>label{min-height:100%;padding:24px 20px}
 .drop:not(.small):hover{border-color:var(--act)}
 .drop:focus-within:has(:focus-visible){outline:2px solid var(--act);outline-offset:3px}
 .drop input{position:absolute;width:1px;height:1px;opacity:0}
