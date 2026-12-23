@@ -6,7 +6,8 @@
   --act:light-dark(#8a2f3b,#eba0a4);--on-act:light-dark(#fff,#35110f);--wash:light-dark(#f6e6e5,#43282a);--red:light-dark(#b3261a,#ff9c8f);--dark:#2b211c;
   --mulberry:light-dark(#8a2f3b,#eba0a4);--ochre:light-dark(#976207,#e6b75f);--olive:light-dark(#666b27,#bfc37a);--cinnamon:light-dark(#a04a1e,#eb9f74);--plum:light-dark(#734263,#d5a3c5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
+/* !important: a page hosting this one may set color-scheme inline, and the person's own choice must win. */
+:root[data-mode=light]{color-scheme:light!important}:root[data-mode=dark]{color-scheme:dark!important}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:16px}
@@ -164,6 +165,8 @@ progress{width:100%;height:14px;accent-color:var(--act)}
 .thumb{position:relative;height:150px;display:grid;place-items:center;overflow:hidden;background:var(--panel);border-radius:8px}
 .thumb img{max-width:92%;max-height:138px}
 .thumb b{position:absolute;top:6px;left:6px;background:var(--dark);color:#fff;border-radius:6px;min-width:26px;text-align:center;font-size:15px}
+
+.safe{display:flex;align-items:center;gap:10px;color:var(--olive);font-size:15px;line-height:1.4}.safe span:last-child{color:var(--ink)}
 
 /* Workbench: picture or video beside its settings */
 .bench{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr);gap:clamp(18px,3vw,36px);align-items:start}

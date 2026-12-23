@@ -1,6 +1,6 @@
 // Anything to anything: groups files by kind and offers the formats that kind can become.
 import { h, base, clock, explain, isAbort, kindCount, toast, plural } from '../util.js';
-import { dropper, choices, working, results, fileRow, head, problem } from '../ui.js';
+import { dropper, choices, working, results, fileRow, head, problem, icon } from '../ui.js';
 import { decode, encode } from '../image.js';
 import { openPdf, drawPage, pdfText, combine } from '../pdf.js';
 import { probe, convertMedia, convertAudio, stillFrame, videoCodecs, audioCodecs, CONTAINERS } from '../media.js';
@@ -94,5 +94,5 @@ export default function () {
     return [{ name, note, blob: await convertMedia(it.file, info, { format: to, vcodec: (await videoCodecs(to))[0], acodec: (await audioCodecs(to))[0], quality: gif ? 1 : 0, abitrate: 160000, ...(gif ? { short: 360, fps: 12, length: 15 } : {}) }, cb) }];
   }
   draw();
-  return { el: h('div', { class: 'tool' }, head('File Converter', 'Drop files in and choose what they should become. Only formats that work for your file are shown.'), list, out), receive };
+  return { el: h('div', { class: 'tool' }, head('File Converter', 'Drop files in and choose what they should become. Only formats that work for your file are shown.'), h('p', { class: 'safe' }, h('span', { class: 'ico' }, icon('lock')), h('span', {}, 'Your files are safe: they stay on your computer and are never uploaded.')), list, out), receive };
 }
