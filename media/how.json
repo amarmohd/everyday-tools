@@ -1,11 +1,11 @@
 {
- "length": 109.7,
+ "length": 152.8,
  "chapters": [
   {
    "id": "start",
    "at": 0,
    "lines": [
-    "Welcome to EZTools: five simple tools for fixing files, right in your browser.",
+    "Welcome to EZTools: seven simple tools for fixing files, right in your browser.",
     "Everything happens on your own computer. Your files are never uploaded.",
     "Drop in a file, and the tools that don't fit it fade out. Or just pick the tool you want."
    ]
@@ -21,7 +21,7 @@
   },
   {
    "id": "combine",
-   "at": 33.0,
+   "at": 32.47,
    "lines": [
     "Image to PDF puts several pictures into one document.",
     "Use the arrows to change the order, and turn any picture that's sideways.",
@@ -29,8 +29,19 @@
    ]
   },
   {
+   "id": "pdf",
+   "at": 47.33,
+   "lines": [
+    "The PDF Editor changes a PDF you already have. Move, turn or delete pages, or split it into smaller files.",
+    "Under Fill and sign, type your answers into a form.",
+    "Then draw, type or photograph your signature, and drag it into place.",
+    "Before you share a PDF, hide private details. Drag a box over them, or let it find every email address or long number.",
+    "They're removed from the saved copy, not just painted over."
+   ]
+  },
+  {
    "id": "edit",
-   "at": 47.87,
+   "at": 79.33,
    "lines": [
     "The Image Editor crops to the size you need, such as a passport photo, a postcard or a polaroid.",
     "Under Enhance, one click improves the light and colour. You can also adjust each part yourself.",
@@ -39,7 +50,7 @@
   },
   {
    "id": "compress",
-   "at": 67.27,
+   "at": 98.77,
    "lines": [
     "The File Compressor makes files smaller. Pick how small, or set a limit, for a form that only takes files under one megabyte.",
     "When it's done, you can see exactly how much space you saved."
@@ -47,16 +58,25 @@
   },
   {
    "id": "video",
-   "at": 80.3,
+   "at": 111.8,
    "lines": [
-    "Last, the Video Converter. Choose the format, the quality, the picture size, the frame rate and the sound.",
+    "The Video Converter. Choose the format, the quality, the picture size, the frame rate and the sound.",
     "Trim the start and the end, and preview a few seconds before you convert the whole video.",
     "When it looks right, convert it, and save."
    ]
   },
   {
+   "id": "qr",
+   "at": 134.7,
+   "lines": [
+    "Last, the QR Code Maker. Type a link, and your code appears.",
+    "It can also share your Wi-Fi or your contact details.",
+    "Save it to print or send. It never expires."
+   ]
+  },
+  {
    "id": "end",
-   "at": 103.47,
+   "at": 146.63,
    "lines": [
     "Missing a tool? Send us a suggestion from the side panel. Thanks for watching."
    ]
