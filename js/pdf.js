@@ -10,7 +10,7 @@ const pdfjs = () => (pj ||= (async () => {
   m.GlobalWorkerOptions.workerPort = new Worker(URL.createObjectURL(new Blob([js], { type: 'text/javascript' })), { type: 'module' });
   return m;
 })());
-const lib = () => import('../vendor/pdf-lib.esm.min.js');
+export const lib = () => import('../vendor/pdf-lib.esm.min.js');
 
 // Fonts and character tables that some PDFs rely on, packed in one file and fetched only when asked for.
 let pack;

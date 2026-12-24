@@ -7,9 +7,11 @@ const ALL = ['image', 'pdf', 'video', 'audio', 'office', 'other'];
 export const TOOLS = [
   { id: 'convert', name: 'File Converter', does: 'Change a file to another format', takes: ['image', 'pdf', 'video', 'audio'] },
   { id: 'combine', name: 'Image to PDF', does: 'Put pictures and PDFs in one file', takes: ['image', 'pdf'] },
-  { id: 'edit', name: 'Image Editor', does: 'Crop to size, retouch, add text', takes: ['image'] },
-  { id: 'compress', name: 'File Compressor', does: 'Shrink any file, or hit a size limit', takes: ALL },
-  { id: 'video', name: 'Video Converter', does: 'Format, sound, frame rate, trim', takes: ['video'] },
+  { id: 'pdf', name: 'PDF Editor', does: 'Arrange, fill in, sign, hide details', takes: ['pdf'], one: true },
+  { id: 'edit', name: 'Image Editor', does: 'Crop, retouch, add text', takes: ['image'], one: true },
+  { id: 'compress', name: 'File Compressor', does: 'Shrink to any size limit', takes: ALL },
+  { id: 'video', name: 'Video Converter', does: 'Format, sound and trim', takes: ['video'], one: true },
+  { id: 'qr', name: 'QR Code Maker', does: 'For a link, Wi-Fi or contact', takes: [] },
 ];
 const PAGES = [...TOOLS, { id: 'how', name: 'How it works' }, { id: 'suggest', name: 'Suggest a tool' }];
 const views = {};
@@ -77,7 +79,7 @@ export function open(id, items) {
 function home() {
   let items = [];
   const list = h('ul', { class: 'picks' }), tray = h('div', { class: 'tray' });
-  const fits = t => items.length && items.every(i => t.takes.includes(i.kind)) && (t.id !== 'edit' && t.id !== 'video' || items.length === 1);
+  const fits = t => items.length && items.every(i => t.takes.includes(i.kind)) && (!t.one || items.length === 1);
   function draw() {
     list.replaceChildren(...TOOLS.map(t => {
       const on = !items.length || fits(t), scene = h('div', { class: 'scene' }), inner = [scene, drawing(t.id), h('strong', {}, t.name), h('span', { class: 'does' }, on ? t.does : why(t))];
@@ -91,7 +93,7 @@ function home() {
       h('p', { class: 'hint' }, `${items.length === 1 ? (items[0].kind === 'pdf' ? 'PDF' : items[0].type.toUpperCase() + ' ' + KIND_NAME[items[0].kind][0]) + ', ' : ''}${size(items.reduce((s, i) => s + i.file.size, 0))}. Choose what to do with ${items.length === 1 ? 'it' : 'them'}.`)),
       iconBtn('x', 'Remove', () => { items = []; draw(); })));
   }
-  const why = t => (items.length > 1 && items.every(i => t.takes.includes(i.kind)) ? 'Takes one file at a time' : t.id === 'edit' ? 'For pictures' : t.id === 'video' ? 'For videos' : t.id === 'combine' ? 'For pictures and PDFs' : 'Not for this kind of file');
+  const why = t => (t.id === 'qr' ? 'Does not need a file' : items.length > 1 && items.every(i => t.takes.includes(i.kind)) ? 'Takes one file at a time' : t.id === 'edit' ? 'For pictures' : t.id === 'pdf' ? 'For PDFs' : t.id === 'video' ? 'For videos' : t.id === 'combine' ? 'For pictures and PDFs' : 'Not for this kind of file');
   const got = found => { items = found; draw(); };
   draw();
   const mode = modeButton();

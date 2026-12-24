@@ -71,7 +71,7 @@ export default async function how() {
     buttons.forEach((b, i) => i === now ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
   }
   return {
-    el: h('div', { class: 'tool' }, head('How it works', `Every tool in ${Math.round(length / 60) === 1 ? 'a minute' : 'about ' + Math.round(length / 60) + ' minutes'}. Play it through, or jump to the tool you need.`),
+    el: h('div', { class: 'tool' }, head('How it works', `A tour in about ${Math.round(length / 60)} minutes. Play it through, or jump to a tool. The PDF Editor and QR Code Maker are newer than this video.`),
       stage, note, h('div', { class: 'chapters', role: 'group', 'aria-label': 'Jump to' }, buttons),
       h('details', { class: 'script' }, h('summary', {}, 'Read it instead'), chapters.map(c => h('p', {}, c.lines.join(' ')))),
       h('p', { class: 'hint' }, 'The narrator is a computer voice.')),
